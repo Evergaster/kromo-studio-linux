@@ -30,6 +30,13 @@ Proyecto comunitario no oficial, sin relación con el desarrollador de Kromo Stu
 La interfaz es un asistente GTK4 de cuatro pantallas (bienvenida, componentes, configuración y progreso).
 
 - Se abre con `./install-gui.sh`, o con `./install.sh` sin argumentos si hay sesión gráfica.
+- Sin clonar el repositorio:
+
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/Evergaster/kromo-studio-linux/main/install-gui.sh | bash
+  ```
+
+  El script descarga el repositorio en una carpeta temporal, abre la interfaz y la borra al cerrar.
 - Usa GTK4 con PyGObject. Si no está disponible, `install-gui.sh` intenta usar `zenity`.
 - Si no hay GTK4, PyGObject ni zenity, cae al instalador de terminal.
 
