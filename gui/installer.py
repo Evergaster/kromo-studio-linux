@@ -40,13 +40,11 @@ button { background-image: none; box-shadow: none; text-shadow: none; }
 .hint { font-size: 12px; color: #9696a5; }
 .option-title { font-size: 14px; font-weight: 600; color: #f4f4f7; }
 .option-sub { font-size: 12px; color: #8f8f9e; }
-checkbutton.option-tile { background-color: #141417; border: 1px solid #26262d; border-radius: 12px; padding: 14px 16px; }
-checkbutton.option-tile:hover { background-color: #16161b; border-color: #3c3c4a; }
-checkbutton.option-tile:checked { background-color: #15162a; border-color: #6366f1; }
-checkbutton.option-tile:checked:hover { border-color: #7a7df7; }
-checkbutton.option-tile:disabled { opacity: 0.86; }
-checkbutton.option-tile check { min-width: 18px; min-height: 18px; margin-right: 12px; border: 1px solid #3a3a46; border-radius: 999px; background-image: none; background-color: #0f0f14; box-shadow: none; }
-checkbutton.option-tile:checked check { border-color: #6366f1; background-color: #6366f1; color: #ffffff; }
+.option-tile { background-color: #141417; border: 1px solid #26262d; border-radius: 12px; padding: 14px 16px; }
+.option-tile:hover { background-color: #16161b; border-color: #3c3c4a; }
+.option-tile:checked { background-color: #181b33; border-color: #6366f1; }
+.option-tile:checked:hover { border-color: #7a7df7; }
+.option-tile:disabled { opacity: 0.9; }
 .primary-btn { background-color: #6366f1; color: #ffffff; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 600; min-height: 24px; }
 .primary-btn:hover { background-color: #7275f5; }
 .primary-btn:disabled { background-color: #2b2b38; color: #777786; }
@@ -220,8 +218,8 @@ class InstallerApp(Gtk.Application):
         page.append(content)
         return page
 
-    def _option_tile(self, title_text: str, sub_text: str = "") -> Gtk.CheckButton:
-        tile = Gtk.CheckButton()
+    def _option_tile(self, title_text: str, sub_text: str = "") -> Gtk.ToggleButton:
+        tile = Gtk.ToggleButton()
         tile.add_css_class("option-tile")
         tile.set_hexpand(True)
         tile.set_size_request(-1, 88)
@@ -347,8 +345,9 @@ class InstallerApp(Gtk.Application):
         render_box.set_homogeneous(True)
         self.radio_vulkan = self._option_tile("Vulkan", "Recomendado para PC moderna")
         self.radio_opengl = self._option_tile("OpenGL", "Gráfica integrada sencilla / equipos antiguos")
-        self.radio_opengl.set_group(self.radio_vulkan)
         self.radio_vulkan.set_active(True)
+        self.radio_vulkan.connect("toggled", self._on_renderer_toggled, "vulkan")
+        self.radio_opengl.connect("toggled", self._on_renderer_toggled, "opengl")
         render_box.append(self.radio_vulkan)
         render_box.append(self.radio_opengl)
         page.append(render_box)
@@ -461,6 +460,16 @@ class InstallerApp(Gtk.Application):
         return page
 
     # ---------- navegación y estado ----------
+    def _on_renderer_toggled(self, button: Gtk.ToggleButton, name: str) -> None:
+        if button.get_active():
+            other = self.radio_opengl if name == "vulkan" else self.radio_vulkan
+            if other.get_active():
+                other.set_active(False)
+        else:
+            other = self.radio_opengl if name == "vulkan" else self.radio_vulkan
+            if not other.get_active():
+                button.set_active(True)
+
     def _show(self, name: str) -> None:
         if self.stack:
             self.stack.set_visible_child_name(name)
