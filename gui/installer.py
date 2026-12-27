@@ -33,30 +33,28 @@ ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 CSS = """
 window { background-color: #0a0a0c; color: #f4f4f7; }
 button { background-image: none; box-shadow: none; text-shadow: none; }
-.hero-title { font-size: 30px; font-weight: 800; color: #f4f4f7; }
-.hero-sub { font-size: 14px; color: #9a9aa9; }
-.page-title { font-size: 26px; font-weight: 800; color: #f4f4f7; }
+.hero-title { font-size: 30px; font-weight: 600; color: #f4f4f7; }
+.page-title { font-size: 26px; font-weight: 600; color: #f4f4f7; }
 .step-label { font-size: 12px; font-weight: 600; color: #8b8b9a; }
-.field-label { font-size: 12px; font-weight: 700; color: #b0b0be; }
+.field-label { font-size: 12px; font-weight: 600; color: #b0b0be; }
 .hint { font-size: 12px; color: #9696a5; }
-.option-title { font-size: 14px; font-weight: 700; color: #f4f4f7; }
+.option-title { font-size: 14px; font-weight: 600; color: #f4f4f7; }
 .option-sub { font-size: 12px; color: #8f8f9e; }
 checkbutton.option-card { background-color: #141417; border: 1px solid #26262d; border-radius: 12px; padding: 12px 14px; }
 checkbutton.option-card:checked { border-color: #6366f1; background-color: #15162a; }
 checkbutton.option-card:disabled { opacity: 0.86; }
-.icon-wrap { background-color: #111116; border: 1px solid #24242d; border-radius: 26px; padding: 10px; }
-.primary-btn { background-color: #6366f1; color: #ffffff; border: none; border-radius: 10px; padding: 10px 22px; font-weight: 700; min-height: 22px; }
+.primary-btn { background-color: #6366f1; color: #ffffff; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 600; min-height: 24px; }
 .primary-btn:hover { background-color: #7275f5; }
 .primary-btn:disabled { background-color: #2b2b38; color: #777786; }
-.secondary-btn { background-color: transparent; color: #e9e9f1; border: 1px solid #2c2c35; border-radius: 10px; padding: 10px 22px; font-weight: 600; min-height: 22px; }
+.secondary-btn { background-color: transparent; color: #e9e9f1; border: 1px solid #2c2c35; border-radius: 10px; padding: 10px 20px; font-weight: 600; min-height: 24px; }
 .secondary-btn:hover { background-color: #15151a; border-color: #3b3b47; }
 .ghost-btn { background-color: transparent; border: none; color: #a5a5b4; padding: 8px 12px; border-radius: 8px; font-weight: 600; }
 .ghost-btn:hover { color: #f4f4f7; background-color: #141417; }
 .link-btn { background-color: transparent; border: none; color: #858594; padding: 4px 8px; font-size: 12px; }
 .link-btn:hover { color: #f4f4f7; }
-.footer-btn { background-color: transparent; border: 1px solid #272730; color: #adadbc; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+.footer-btn { background-color: transparent; border: 1px solid #272730; color: #adadbc; padding: 6px 12px; font-size: 12px; border-radius: 8px; }
 .footer-btn:hover { color: #f4f4f7; background-color: #141417; border-color: #3a3a46; }
-entry { background-color: #111115; color: #f4f4f7; border: 1px solid #2a2a33; border-radius: 9px; padding: 9px 11px; }
+entry { background-color: #111115; color: #f4f4f7; border: 1px solid #2a2a33; border-radius: 9px; padding: 10px 12px; }
 entry:focus { border-color: #6366f1; }
 entry:disabled { color: #9292a1; }
 .readonly-entry { color: #9292a1; }
@@ -113,7 +111,7 @@ class InstallerApp(Gtk.Application):
 
         self.window = Gtk.ApplicationWindow(application=self)
         self.window.set_title("Instalador de Kromo Studio para Linux")
-        self.window.set_default_size(780, 610)
+        self.window.set_default_size(780, 600)
         self.window.set_resizable(False)
 
         provider = Gtk.CssProvider()
@@ -132,7 +130,7 @@ class InstallerApp(Gtk.Application):
 
         self.stack = Gtk.Stack()
         self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
-        self.stack.set_transition_duration(140)
+        self.stack.set_transition_duration(150)
         self.stack.set_vexpand(True)
         self.stack.set_hexpand(True)
         root.append(self.stack)
@@ -160,9 +158,9 @@ class InstallerApp(Gtk.Application):
             GLib.timeout_add(1400, self._capture_screenshot)
 
     def _build_footer(self) -> Gtk.Widget:
-        footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=2)
-        footer.set_margin_start(22)
-        footer.set_margin_end(22)
+        footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        footer.set_margin_start(24)
+        footer.set_margin_end(24)
         footer.set_margin_bottom(12)
         repo = Gtk.Button(label="Repositorio")
         repo.add_css_class("footer-btn")
@@ -178,24 +176,20 @@ class InstallerApp(Gtk.Application):
 
     def _build_welcome(self) -> Gtk.Widget:
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        page.set_margin_start(28)
-        page.set_margin_end(28)
-        page.set_margin_bottom(6)
+        page.set_margin_start(32)
+        page.set_margin_end(32)
+        page.set_margin_bottom(8)
 
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0,
                           halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
         content.set_vexpand(True)
 
         if ICON.exists():
-            icon_wrap = Gtk.Box()
-            icon_wrap.add_css_class("icon-wrap")
-            icon_wrap.set_halign(Gtk.Align.CENTER)
             pic = Gtk.Picture.new_for_filename(str(ICON))
             pic.set_content_fit(Gtk.ContentFit.CONTAIN)
-            pic.set_size_request(96, 96)
+            pic.set_size_request(112, 112)
             pic.set_halign(Gtk.Align.CENTER)
-            icon_wrap.append(pic)
-            content.append(icon_wrap)
+            content.append(pic)
 
         title = Gtk.Label(label="Instalar Kromo Studio")
         title.add_css_class("hero-title")
@@ -203,24 +197,18 @@ class InstallerApp(Gtk.Application):
         title.set_halign(Gtk.Align.CENTER)
         content.append(title)
 
-        sub = Gtk.Label(label="Listo en unos minutos.")
-        sub.add_css_class("hero-sub")
-        sub.set_margin_top(6)
-        sub.set_halign(Gtk.Align.CENTER)
-        content.append(sub)
-
         primary = Gtk.Button(label="Instalación recomendada")
         primary.add_css_class("primary-btn")
-        primary.set_size_request(310, -1)
-        primary.set_margin_top(34)
+        primary.set_size_request(320, -1)
+        primary.set_margin_top(32)
         primary.set_halign(Gtk.Align.CENTER)
         primary.connect("clicked", self._on_recommended_welcome)
         content.append(primary)
 
         secondary = Gtk.Button(label="Personalizar")
         secondary.add_css_class("secondary-btn")
-        secondary.set_size_request(310, -1)
-        secondary.set_margin_top(10)
+        secondary.set_size_request(320, -1)
+        secondary.set_margin_top(12)
         secondary.set_halign(Gtk.Align.CENTER)
         secondary.connect("clicked", lambda *_: self._show("step1"))
         content.append(secondary)
@@ -228,7 +216,7 @@ class InstallerApp(Gtk.Application):
         page.append(content)
         return page
 
-    def _option_card(self, title_text: str, sub_text: str) -> tuple[Gtk.CheckButton, Gtk.Label, Gtk.Label]:
+    def _option_card(self, title_text: str, sub_text: str = "") -> tuple[Gtk.CheckButton, Gtk.Label, Gtk.Label]:
         cb = Gtk.CheckButton()
         cb.add_css_class("option-card")
         cb.set_hexpand(True)
@@ -237,20 +225,21 @@ class InstallerApp(Gtk.Application):
         title.add_css_class("option-title")
         title.set_xalign(0)
         title.set_wrap(True)
+        box.append(title)
         sub = Gtk.Label(label=sub_text)
         sub.add_css_class("option-sub")
         sub.set_xalign(0)
         sub.set_wrap(True)
-        box.append(title)
-        box.append(sub)
+        if sub_text:
+            box.append(sub)
         cb.set_child(box)
         return cb, title, sub
 
     def _build_step1(self) -> Gtk.Widget:
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        page.set_margin_start(28)
-        page.set_margin_end(28)
-        page.set_margin_top(22)
+        page.set_margin_start(32)
+        page.set_margin_end(32)
+        page.set_margin_top(24)
 
         step = Gtk.Label(label="Paso 1 de 3")
         step.add_css_class("step-label")
@@ -265,20 +254,16 @@ class InstallerApp(Gtk.Application):
         cards = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         cards.set_margin_top(8)
 
-        app_cb, _, _ = self._option_card("Kromo Studio", "Aplicación principal · necesaria")
+        app_cb, _, _ = self._option_card("Kromo Studio")
         app_cb.set_active(True)
         app_cb.set_sensitive(False)
         cards.append(app_cb)
 
-        self.tablet_check, _, _ = self._option_card(
-            "Puente de tableta", "OpenTabletDriver · presión, inclinación y botones"
-        )
+        self.tablet_check, _, _ = self._option_card("Puente de tableta", "OpenTabletDriver")
         self.tablet_check.set_active(otd_present())
         cards.append(self.tablet_check)
 
-        launcher_cb, _, _ = self._option_card(
-            "Lanzador y menú", "Comando kromo-studio y acceso en aplicaciones"
-        )
+        launcher_cb, _, _ = self._option_card("Lanzador y menú", "Comando kromo-studio")
         launcher_cb.set_active(True)
         launcher_cb.set_sensitive(False)
         cards.append(launcher_cb)
@@ -307,9 +292,9 @@ class InstallerApp(Gtk.Application):
 
     def _build_step2(self) -> Gtk.Widget:
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
-        page.set_margin_start(28)
-        page.set_margin_end(28)
-        page.set_margin_top(22)
+        page.set_margin_start(32)
+        page.set_margin_end(32)
+        page.set_margin_top(24)
 
         step = Gtk.Label(label="Paso 2 de 3")
         step.add_css_class("step-label")
@@ -395,9 +380,9 @@ class InstallerApp(Gtk.Application):
 
     def _build_step3(self) -> Gtk.Widget:
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        page.set_margin_start(28)
-        page.set_margin_end(28)
-        page.set_margin_top(22)
+        page.set_margin_start(32)
+        page.set_margin_end(32)
+        page.set_margin_top(24)
 
         step = Gtk.Label(label="Paso 3 de 3")
         step.add_css_class("step-label")
@@ -487,9 +472,9 @@ class InstallerApp(Gtk.Application):
             self.exe_entry.set_text(exe)
             self.exe_entry.select_region(0, 0)
         if installed:
-            self.exe_hint.set_text("Kromo Studio ya está instalado. Puedes cambiar el renderizador sin volver a descargar nada.")
+            self.exe_hint.set_text("Kromo Studio ya está instalado.")
         else:
-            self.exe_hint.set_text("Descarga el instalador oficial desde kromostudioapp.com y elígelo aquí.")
+            self.exe_hint.set_text("Instalador oficial en kromostudioapp.com")
 
     def _apply_defaults(self) -> None:
         self.radio_vulkan.set_active(True)
@@ -558,11 +543,11 @@ class InstallerApp(Gtk.Application):
             exe = os.path.expanduser(exe)
         if not installed:
             if not exe:
-                self.exe_hint.set_text("Elige primero el instalador .exe de Kromo Studio.")
+                self.exe_hint.set_text("Elige el instalador .exe.")
                 self.exe_entry.grab_focus()
                 return
             if not Path(exe).is_file():
-                self.exe_hint.set_text("No existe el archivo .exe indicado.")
+                self.exe_hint.set_text("No existe ese archivo.")
                 self.exe_entry.grab_focus()
                 return
         renderer = "vulkan" if self.radio_vulkan.get_active() else "opengl"
@@ -655,18 +640,18 @@ class InstallerApp(Gtk.Application):
             self._append_log(note)
         if self.cancelled:
             self.step3_title.set_text("Instalación cancelada")
-            self.progress_status.set_text("Puedes intentarlo de nuevo cuando quieras.")
+            self.progress_status.set_text("")
             self.retry_btn.set_visible(True)
             self.close_btn2.set_visible(True)
             return
         if rc == 0:
-            self._set_progress(1.0, "Kromo Studio está instalado y listo para abrir.")
+            self._set_progress(1.0, "Kromo Studio está instalado.")
             self.step3_title.set_text("Listo")
             self.open_btn.set_visible(True)
             self.close_btn2.set_visible(True)
         else:
             self.step3_title.set_text("No se pudo instalar")
-            self.progress_status.set_text("Algo falló. Revisa los detalles e inténtalo de nuevo.")
+            self.progress_status.set_text("La instalación falló. Revisa los detalles.")
             self._append_log(f"ERROR: código de salida {rc}")
             self.details_expander.set_expanded(True)
             self.retry_btn.set_visible(True)
