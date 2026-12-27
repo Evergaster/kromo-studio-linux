@@ -43,6 +43,12 @@ button { background-image: none; box-shadow: none; text-shadow: none; }
 checkbutton.option-card { background-color: #141417; border: 1px solid #26262d; border-radius: 12px; padding: 12px 14px; }
 checkbutton.option-card:checked { border-color: #6366f1; background-color: #15162a; }
 checkbutton.option-card:disabled { opacity: 0.86; }
+checkbutton.option-tile { background-color: #141417; border: 1px solid #26262d; border-radius: 12px; padding: 14px 16px; }
+checkbutton.option-tile:hover { background-color: #16161b; border-color: #3c3c4a; }
+checkbutton.option-tile:checked { background-color: #15162a; border-color: #6366f1; }
+checkbutton.option-tile:checked:hover { border-color: #7a7df7; }
+checkbutton.option-tile check { min-width: 18px; min-height: 18px; margin-right: 12px; border: 1px solid #3a3a46; border-radius: 999px; background-image: none; background-color: #0f0f14; box-shadow: none; }
+checkbutton.option-tile:checked check { border-color: #6366f1; background-color: #6366f1; color: #ffffff; }
 .primary-btn { background-color: #6366f1; color: #ffffff; border: none; border-radius: 10px; padding: 10px 20px; font-weight: 600; min-height: 24px; }
 .primary-btn:hover { background-color: #7275f5; }
 .primary-btn:disabled { background-color: #2b2b38; color: #777786; }
@@ -235,6 +241,25 @@ class InstallerApp(Gtk.Application):
         cb.set_child(box)
         return cb, title, sub
 
+    def _option_tile(self, title_text: str, sub_text: str) -> Gtk.CheckButton:
+        tile = Gtk.CheckButton()
+        tile.add_css_class("option-tile")
+        tile.set_hexpand(True)
+        tile.set_size_request(-1, 88)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        box.set_valign(Gtk.Align.CENTER)
+        title = Gtk.Label(label=title_text)
+        title.add_css_class("option-title")
+        title.set_xalign(0)
+        sub = Gtk.Label(label=sub_text)
+        sub.add_css_class("option-sub")
+        sub.set_xalign(0)
+        sub.set_wrap(True)
+        box.append(title)
+        box.append(sub)
+        tile.set_child(box)
+        return tile
+
     def _build_step1(self) -> Gtk.Widget:
         page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         page.set_margin_start(32)
@@ -336,9 +361,9 @@ class InstallerApp(Gtk.Application):
         render_label.set_margin_top(8)
         page.append(render_label)
 
-        render_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        self.radio_vulkan, _, _ = self._option_card("Vulkan", "Recomendado para PC moderna")
-        self.radio_opengl, _, _ = self._option_card("OpenGL", "Gráfica integrada sencilla / equipos antiguos")
+        render_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        self.radio_vulkan = self._option_tile("Vulkan", "Recomendado para PC moderna")
+        self.radio_opengl = self._option_tile("OpenGL", "Gráfica integrada sencilla / equipos antiguos")
         self.radio_opengl.set_group(self.radio_vulkan)
         self.radio_vulkan.set_active(True)
         render_box.append(self.radio_vulkan)
