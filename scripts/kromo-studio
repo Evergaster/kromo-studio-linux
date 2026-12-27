@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Lanzador de Kromo Studio para Linux (instalado por kromo-studio-linux).
+set -euo pipefail
+
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/kromo-studio-linux/config"
+if [[ -f "$CONFIG" ]]; then
+  # shellcheck disable=SC1090
+  source "$CONFIG"
+fi
+
+BASE="${BASE:-$HOME/.local/share/kromo-studio-linux}"
+PREFIX="${PREFIX:-$BASE/prefix}"
+WINE_DIR="$BASE/GE-Proton11-20-x86_64/files"
+APP_DIR="$PREFIX/drive_c/KromoStudio"
+BRIDGE_DIR="$BASE/bridge"
+LOGDIR="${XDG_RUNTIME_DIR:-/tmp}"
+RENDERER="${KROMO_RENDERER:-${RENDERER:-vulkan}}"
+case "${RENDERER,,}" in
+  vulkan|vk|v) RENDERER="vulkan" ;;
+  opengl|gl|g) RENDERER="opengl" ;;
+  *) echo "Renderer no válido: $RENDERER (usa vulkan u opengl)" >&2; exit 2 ;;
+esac
+
+export WINEPREFIX="$PREFIX"
+export WINEARCH=win64
+export WINEDLLOVERRIDES="wintab32=n,mscoree,mshtml="
+export WINEDEBUG="${WINEDEBUG:--all}"
+export KROMO_TABLET_STATE='C:\kromo_tablet_state.bin'
+
+[[ -f "$APP_DIR/KromoStudio.exe" ]] || {
+  echo "Kromo Studio no está instalado en $APP_DIR. Vuelve a ejecutar install.sh." >&2
+  exit 1
+}
+
+# Puente de presión: solo se arranca si OpenTabletDriver está presente.
+if compgen -G "/sys/class/input/event*/device/name" >/dev/null; then
+  if grep -q -E "OpenTabletDriver|Virtual Artist Tablet" /sys/class/input/event*/device/name 2>/dev/null; then
+    if ! pgrep -f "kromo_tablet_bridge.py.*--state $PREFIX/drive_c/kromo_tablet_state.bin" >/dev/null 2>&1; then
+      python3 "$BRIDGE_DIR/kromo_tablet_bridge.py" \
+        --state "$PREFIX/drive_c/kromo_tablet_state.bin" \
+        >> "$LOGDIR/kromo-tablet-bridge.log" 2>&1 &
+      sleep 0.4
+    fi
+  fi
+fi
+
+cp -f "$BRIDGE_DIR/wintab32.dll" "$PREFIX/drive_c/windows/system32/wintab32.dll"
+
+PREF_DIR="$(find "$PREFIX/drive_c/users" -mindepth 1 -maxdepth 1 -type d ! -name Public ! -name 'All Users' -print -quit 2>/dev/null || true)"
+if [[ -n "${PREF_DIR:-}" ]]; then
+  D="$PREF_DIR/AppData/Local/KromoStudio/Kromo Studio"
+  rm -f "$D/studio.instance.lock" "$D"/session_*.lock 2>/dev/null || true
+fi
+
+cd "$APP_DIR"
+exec "$WINE_DIR/bin/wine" KromoStudio.exe "--gpu-backend=$RENDERER" "$@"

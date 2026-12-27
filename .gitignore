@@ -1,0 +1,10 @@
+# Binarios/cachés locales
+*.part
+*.log
+cache/
+__pycache__/
+*.pyc
+
+# Lo que instala el script (nunca vive en el repo)
+prefix/
+runtime/

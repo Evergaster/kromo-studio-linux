@@ -1,0 +1,18 @@
+LIBRARY wintab32
+EXPORTS
+WTInfoA
+WTInfoW
+WTOpenA
+WTOpenW
+WTClose
+WTEnable
+WTOverlap
+WTGetA
+WTGetW
+WTSetA
+WTSetW
+WTQueueSizeGet
+WTQueueSizeSet
+WTPacketsGet
+WTPacketsPeek
+WTPacket
