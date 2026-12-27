@@ -42,7 +42,7 @@
 ### Interfaz gráfica (recomendado para usuario común)
 
 <p align="center">
-  <img src="preview/gui-installer.png" width="620" alt="Instalador gráfico de Kromo Studio para Linux">
+  <img src="preview/gui-wizard.png" width="740" alt="Asistente gráfico de Kromo Studio para Linux">
 </p>
 
 ```bash
@@ -51,13 +51,15 @@ cd kromo-studio-linux
 ./install-gui.sh
 ```
 
-También `./install.sh` sin argumentos abre esta ventana si estás en una sesión gráfica. El usuario solo:
+También `./install.sh` sin argumentos abre el asistente si estás en una sesión gráfica. Son cuatro pantallas: bienvenida, qué instalar (Kromo Studio, puente de tableta y lanzador), configuración (archivo `.exe`, renderizador Vulkan u OpenGL y carpeta) y progreso.
 
-1. Descarga el `.exe` oficial de Kromo Studio y pulsa **Elegir .exe…**.
-2. Elige **Vulkan — recomendado para PC moderna** u **OpenGL — gráfica integrada sencilla**.
+El usuario solo:
+
+1. Descarga el `.exe` oficial de Kromo Studio y pulsa **Elegir .exe…** (o **Instalación recomendada** si detecta el archivo).
+2. Elige **Vulkan — recomendado para PC moderna** u **OpenGL — gráfica integrada sencilla / equipos antiguos**.
 3. Pulsa **Instalar** y espera; al terminar puede abrir Kromo Studio desde la misma ventana.
 
-La GUI usa **GTK4 con PyGObject** (presente en Fedora/Ubuntu de escritorio) y tiene respaldo automático con **zenity**; si no hay ninguno, cae al instalador de terminal.
+La interfaz es un asistente GTK4 con estilo oscuro de Kromo, sin línea de versión ni tamaño, con botones al **Repositorio** y a **Kromo Studio oficial** en la esquina inferior izquierda. Usa GTK4 con PyGObject (presente en Fedora/Ubuntu de escritorio) y tiene respaldo automático con **zenity**; si no hay ninguno, cae al instalador de terminal.
 
 ### Instalador de terminal
 

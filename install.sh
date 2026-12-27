@@ -169,7 +169,11 @@ if [[ ! -x "$WINE" ]]; then
     GE_TAR="$KROMO_GE_TARBALL"
   elif [[ ! -f "$GE_TAR" ]]; then
     say "Descargando ${GE_VERSION} (unos 572 MB)..."
-    curl -L --fail --retry 3 -C - --progress-bar -o "$GE_TAR.part" "$GE_URL"
+    if [[ "${KROMO_INSTALLER_GUI:-0}" == "1" ]]; then
+      curl -L --fail --retry 3 -C - --silent --show-error -o "$GE_TAR.part" "$GE_URL"
+    else
+      curl -L --fail --retry 3 -C - --progress-bar -o "$GE_TAR.part" "$GE_URL"
+    fi
     mv -f "$GE_TAR.part" "$GE_TAR"
   fi
   say "Verificando integridad de ${GE_VERSION}..."
