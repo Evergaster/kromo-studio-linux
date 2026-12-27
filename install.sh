@@ -3,6 +3,8 @@
 # No redistribuye Kromo Studio: el usuario aporta el instalador oficial .exe.
 set -euo pipefail
 
+ORIG_ARGC=$#
+FORCE_CLI=0
 GH_REPO="Evergaster/kromo-studio-linux"
 GE_VERSION="GE-Proton11-20"
 GE_TARBALL="${GE_VERSION}-x86_64.tar.gz"
@@ -33,6 +35,7 @@ Opciones:
   --tablet               Activar el puente Wintab aunque OTD no esté corriendo ahora
   --no-tablet            No activar Wintab (usar entrada automática de Kromo)
   --reinstall            Reinstalar Kromo Studio aunque ya exista
+  --cli                  Usar el instalador de terminal (no abrir la interfaz gráfica)
   -y, --yes              No preguntar confirmaciones
   -h, --help             Mostrar esta ayuda
 
@@ -49,6 +52,7 @@ while [[ $# -gt 0 ]]; do
     --tablet) TABLET="yes"; shift ;;
     --no-tablet) TABLET="no"; shift ;;
     --reinstall) REINSTALL=1; shift ;;
+    --cli) FORCE_CLI=1; shift ;;
     -y|--yes) ASSUME_YES=1; shift ;;
     -h|--help) usage; exit 0 ;;
     -*) echo "Opción desconocida: $1" >&2; usage >&2; exit 2 ;;
@@ -90,7 +94,9 @@ clean_path() {
 
 # --- Archivos del repositorio -------------------------------------------------
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd || true)"
-if [[ -z "${SCRIPT_DIR:-}" || ! -f "$SCRIPT_DIR/bridge/kromo_tablet_bridge.py" ]]; then
+LOCAL_REPO=0
+[[ -n "${SCRIPT_DIR:-}" && -f "$SCRIPT_DIR/bridge/kromo_tablet_bridge.py" ]] && LOCAL_REPO=1
+if [[ "$LOCAL_REPO" == 0 ]]; then
   say "Descargando archivos del repositorio..."
   need_cmd mktemp
   TMP_REPO="$(mktemp -d)"
@@ -100,6 +106,11 @@ if [[ -z "${SCRIPT_DIR:-}" || ! -f "$SCRIPT_DIR/bridge/kromo_tablet_bridge.py" ]
   tar -xzf "$TMP_REPO/repo.tar.gz" -C "$TMP_REPO"
   SCRIPT_DIR="$(find "$TMP_REPO" -mindepth 1 -maxdepth 1 -type d -name 'kromo-studio-linux-*' -print -quit)"
   [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/bridge/kromo_tablet_bridge.py" ]] || die "El archivo descargado no contiene los archivos del repositorio."
+fi
+
+# Sin argumentos en una sesión gráfica: abrir la interfaz gráfica (si está disponible).
+if [[ "$LOCAL_REPO" == 1 && "$ORIG_ARGC" -eq 0 && "$FORCE_CLI" -eq 0 && ( -n "${WAYLAND_DISPLAY:-}" || -n "${DISPLAY:-}" ) && -x "$SCRIPT_DIR/install-gui.sh" ]]; then
+  exec "$SCRIPT_DIR/install-gui.sh"
 fi
 
 mkdir -p "$BASE" "$BASE/cache" "$BASE/bridge" "$BASE/assets" "$CONFIG_DIR" "$BIN_DIR"
