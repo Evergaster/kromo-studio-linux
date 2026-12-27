@@ -11,13 +11,13 @@
   <img alt="Licencia" src="https://img.shields.io/badge/licencia-MIT-5a5f6a?style=flat-square">
 </p>
 
-<p align="center">Instalador con interfaz gráfica para usar <strong>Kromo Studio</strong> en Linux.</p>
+<p align="center">Instalador para usar <strong>Kromo Studio</strong> en Linux.</p>
 
 ---
 
 ## Qué es
 
-Este instalador prepara Kromo Studio en tu equipo a partir del archivo `.exe` oficial que descargas de [kromostudioapp.com](https://kromostudioapp.com/). Tú eliges dónde está el `.exe`, qué motor gráfico usar y, si tienes tableta, si quieres activar la presión del lápiz. El resto lo hace el asistente.
+Este instalador prepara Kromo Studio en tu equipo a partir del archivo `.exe` oficial que descargas de [kromostudioapp.com](https://kromostudioapp.com/). Tú indicas dónde está el `.exe`, eliges el motor gráfico y, si tienes tableta, puedes activar la presión del lápiz.
 
 No es un proyecto oficial de Kromo Studio ni incluye funciones Pro: Kromo Studio se descarga aparte y sigue siendo tuyo.
 
@@ -28,51 +28,37 @@ No es un proyecto oficial de Kromo Studio ni incluye funciones Pro: Kromo Studio
 - El instalador oficial de Kromo Studio para Windows (`.exe`), descargado de [kromostudioapp.com](https://kromostudioapp.com/).
 - Opcional: si usas tableta, ten [OpenTabletDriver](https://opentabletdriver.net/) instalado y la tableta en **Artist Mode**.
 
-## Cómo instalar
+## Cómo instalar sin clonar el repositorio
 
-<p align="center">
-  <img src="preview/gui-wizard.png" width="740" alt="Asistente de instalación de Kromo Studio para Linux">
-</p>
-
-Clona el repositorio y abre el asistente:
+Abre una terminal y ejecuta:
 
 ```bash
-git clone https://github.com/Evergaster/kromo-studio-linux.git
-cd kromo-studio-linux
-./install-gui.sh
+curl -fsSL https://raw.githubusercontent.com/Evergaster/kromo-studio-linux/main/install.sh | bash -s -- ~/Descargas/KromoStudio-Setup-1.1.24.exe
 ```
 
-¿Prefieres descargar el ZIP? Pulsa **Code → Download ZIP**, descomprímelo, abre una terminal en esa carpeta y ejecuta `bash install-gui.sh`.
+Cambia `~/Descargas/KromoStudio-Setup-1.1.24.exe` por la ruta real del `.exe` que descargaste.
 
-En la ventana:
+El comando descarga lo necesario y hace la instalación. Cuando pregunte por el renderizador, elige:
 
-1. Elige el archivo **KromoStudio-Setup-….exe** que descargaste.
-2. Elige **Vulkan** si tienes una PC moderna, u **OpenGL** si tu equipo tiene una gráfica integrada sencilla o es más antiguo.
-3. Pulsa **Instalar** y espera a que termine. Al final puedes abrir Kromo Studio desde el mismo asistente.
+- **Vulkan** (recomendado para PC moderna)
+- **OpenGL** (gráfica integrada sencilla o equipos antiguos)
 
-El instalador no modifica tu configuración del escritorio ni el Wine del sistema. Todo queda dentro de tu carpeta de usuario.
-
-## Cómo abrir Kromo Studio
-
-- Busca **Kromo Studio** en el menú de aplicaciones.
-- O escribe `kromo-studio` en una terminal.
+Al terminar, abre Kromo Studio desde el menú de aplicaciones o escribe `kromo-studio` en una terminal.
 
 ## Desinstalar
 
-Desde la carpeta del repositorio:
-
 ```bash
-./uninstall.sh
+bash <(curl -fsSL https://raw.githubusercontent.com/Evergaster/kromo-studio-linux/main/uninstall.sh)
 ```
 
-Se borran el lanzador, el acceso en el menú y los archivos que instaló este asistente. Tus proyectos de Kromo Studio no se tocan.
+Te pedirá confirmación antes de borrar. Tus proyectos de Kromo Studio no se tocan.
 
 ## Si algo no funciona
 
-En [docs/TECNICO.md](docs/TECNICO.md) están las soluciones para los casos habituales: la ventana no abre, la tableta no tiene presión, cambiar de renderizador, instalar desde la terminal y ver los registros.
+Las soluciones a los casos habituales están en [docs/TECNICO.md](docs/TECNICO.md). Ahí también está la documentación técnica para quien quiera ajustar la instalación.
 
 ## Créditos y licencia
 
 - **Kromo Studio** es una aplicación de su autor; su nombre y su logo le pertenecen. Descarga oficial: [kromostudioapp.com](https://kromostudioapp.com/).
-- El código de este repositorio (scripts, puente de tableta e icono derivado con Tux) usa licencia [MIT](LICENSE).
+- El código de este repositorio usa licencia [MIT](LICENSE).
 - Créditos completos y detalles técnicos en [docs/TECNICO.md](docs/TECNICO.md).
